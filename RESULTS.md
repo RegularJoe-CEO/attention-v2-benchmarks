@@ -3,7 +3,9 @@
 **Updated:** 2026-07-11 · **Hardware:** H100 NVL (primary), H200 (morph longctx), Apple Silicon (CPU)  
 **Verify:** `./run_bench.sh` · **Catalog:** [`suite/manifest.json`](suite/manifest.json) · **Artifacts:** [`frozen/`](frozen/)
 
-Honest scope: Flash often wins short-seq layer thr/J/token. Defensible axes are **AUDIT/free-ride**, **O(N) memory**, **morph on compressible KV**, and **measured 12L stack energy**.
+Honest scope: Flash often wins short-seq layer throughput. Defensible axes are **AUDIT/free-ride**, **O(N) memory**, and **morph speed on compressible KV**.
+
+> **No energy claims.** Energy and joule figures in this repo are historical measurements only, kept so the frozen files and checksums still verify. LuxiEdge makes no energy-per-token or energy-efficiency claim. Later tests (November 2026) showed no per-token energy advantage, so energy is not part of the LuxiEdge story.
 
 ---
 
@@ -11,12 +13,10 @@ Honest scope: Flash often wins short-seq layer thr/J/token. Defensible axes are 
 
 | Axis | Result | Frozen |
 |------|--------|--------|
-| TRADE 12L stack energy (H100) | prefill **0.0131** / decode **0.0077** J/tok @ ~170–177 W | `h100_trade_cuda_20260711.json` |
-| 12L H2H thr/J/tok | **PyTorch Flash wins** (~19× lower J/tok, ~19× thr) at GPT-2 width | `h100_stack12_h2h_20260711.json` |
+| 12L H2H throughput | **PyTorch Flash wins** (~19× thr) at GPT-2 width | `h100_stack12_h2h_20260711.json` |
 | WNSM free-ride tax | **~1.01×** ON vs OFF; stack inject residual **0.0** | `h100_wnsm_free_ride_20260711.json` |
 | Long-ctx memory | slopes **~1.0 / ~2.0**; **256×** @ 32k, **1024×** @ 131k | `h100_longctx_scaling_20260711.json` |
-| Morph vs Flash (H200, compressible) | **16.8×** joules, **9.8×** speed @ 16k RAG | `h200_morph_rag_tokenized_20260620.json` |
-| Sprint A vs SDPA-math (H200) | **329–438×** joules @ 16k | `h200_sprint_a_longctx_20260620.json` |
+| Morph vs Flash (H200, compressible) | **9.8×** speed @ 16k RAG | `h200_morph_rag_tokenized_20260620.json` |
 | Determinism (CPU) | bit-exact WNSM receipts | `cpu_receipts_20260620.json` |
 | Serve sustain 30m | ~378 req/s, **0** audit failures (CPU serve on H100 host) | `h100_serve_sustain_20260711.json` |
 
