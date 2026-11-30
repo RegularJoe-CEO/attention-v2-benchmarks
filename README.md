@@ -4,6 +4,8 @@ Public **results**, **frozen artifacts**, and a **verification harness** for Att
 
 Implementation source is proprietary. This repo is what outsiders and evaluators should re-check.
 
+> **No energy claims.** Energy and joule figures in this repo are historical measurements only, kept so the frozen files and checksums still verify. LuxiEdge makes no energy-per-token or energy-efficiency claim. Later tests (November 2026) showed no per-token energy advantage, so energy is not part of the LuxiEdge story.
+
 | | |
 |---|---|
 | **Maintainer** | Eric Waller — [luxiedge.com](https://luxiedge.com) · [@RegularJoe_Ceo](https://x.com/RegularJoe_Ceo) |
@@ -30,7 +32,7 @@ Machine-readable catalog: [`suite/manifest.json`](suite/manifest.json)
 
 | ID | Axis | Device | Frozen |
 |----|------|--------|--------|
-| `h100_trade_cuda_stack` | 12L stack J/token | H100 | `frozen/h100_trade_cuda_20260711.json` |
+| `h100_trade_cuda_stack` | 12L stack (historical record) | H100 | `frozen/h100_trade_cuda_20260711.json` |
 | `h100_stack12_h2h` | TRADE vs PyTorch Flash | H100 | `frozen/h100_stack12_h2h_20260711.json` |
 | `h100_baseline_vs_geo` | Layer + morph/mesh wedges | H100 | `frozen/h100_baseline_vs_geo_20260711.json` |
 | `h100_wnsm_free_ride` | Free-ride tax under load | H100 | `frozen/h100_wnsm_free_ride_20260711.json` |
@@ -49,11 +51,10 @@ Tables and honest scope: **[RESULTS.md](RESULTS.md)**
 
 | Claim | Number | Where it holds |
 |-------|-------:|----------------|
-| Prefill / decode stack J/tok (TRADE 12L) | **0.0131 / 0.0077** | H100 device-resident residual path |
 | WNSM free-ride overhead | **~1.01×** | 1L + 12L under load |
 | Memory reduction @ 32k / 131k | **256× / 1024×** | Waller state vs dense scores |
-| Morph vs Flash joules (compressible KV) | **16.8×** | H200 `rag_tokenized` seq=16k |
-| 12L short-seq thr/J vs Flash | **Flash wins ~19×** | Same-shape H2H — published honestly |
+| Morph vs Flash speed (compressible KV) | **9.8×** | H200 `rag_tokenized` seq=16k |
+| 12L short-seq throughput vs Flash | **Flash wins ~19×** | Same-shape H2H, published as measured |
 
 ---
 

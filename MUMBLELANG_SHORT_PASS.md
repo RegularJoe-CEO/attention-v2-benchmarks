@@ -2,7 +2,7 @@
 
 **AttentionTransformer V2 + MBL/1.0**
 
-MumbleLang compresses human prompts into a structured intermediate form (MBL/1.0) before they enter the attention stack. Fewer tokens → fewer attention positions → measurably lower J/token on every pass, without changing model weights.
+MumbleLang compresses human prompts into a structured intermediate form (MBL/1.0) before they enter the attention stack. Fewer tokens → fewer attention positions on every pass, without changing model weights.
 
 This is not "prompt engineering vibes." It is a **documented, budgeted notation** with verification hooks in this repo.
 
@@ -14,10 +14,9 @@ This is not "prompt engineering vibes." It is a **documented, budgeted notation*
 |-------|-------------------|----------------------|
 | Input | Full natural-language prompt (all tokens attend) | MBL/1.0 block (≤22 lines, ≤2 `@residue`) |
 | Attention | `seq = tokenize(prompt)` | `seq = tokenize(MBL)` — typically **1.7–3.3× shorter** |
-| Energy | Scales with seq (linear Waller / quadratic naive) | Same math, smaller seq |
 | Determinism | Model-dependent | MBL budget + `@residue` preserves exact phrases |
 
-**Conservative claim:** We win on **effective attention length** and downstream **J/token**, not on raw tokenizer novelty. Ratios vary by model BPE.
+**Conservative claim:** We win on **effective attention length**, not on raw tokenizer novelty. No energy claim is made. Ratios vary by model BPE.
 
 ---
 
@@ -122,8 +121,6 @@ MBL/1.0
 | Character reduction | **69%** |
 | Est. token reduction | **3.3×** |
 | MBL/1.0 budget | PASS (12 lines) |
-| Waller attn energy (linear model) | **~3.3× lower** |
-| Naive O(N²) attn energy | **~11× lower** |
 
 This example maps directly to Geodesic kernel-morph semantics: collapse void structure, run one morphed pass, dissolve before the next kernel.
 
@@ -138,13 +135,11 @@ When MBL/1.0 feeds AttentionTransformer V2:
 3. **Mesh void** — compressible KV geometry yields additional edge deletion on structured `@build` / `@defer` blocks.
 4. **Receipts unchanged** — AUDIT path still emits `sha256_of_f32_slice` over model outputs; MBL affects input length only.
 
-| Prompt type | seq reduction | TRADE J/token reduction (est.) |
-|-------------|:-------------:|:------------------------------:|
-| Short complaint | 1.7× | ~1.7× |
-| Technical debug | 1.8× | ~1.8× |
-| Long architecture | 3.3× | ~3.3× |
-
-Combined with Geodesic TRADE's baseline **3.2× J/token vs PyTorch** (see [RESULTS.md](RESULTS.md) §8), a founder-scale prompt can approach **~10× total J/token** vs unfused HF eager — run yourself to confirm on your tokenizer.
+| Prompt type | seq reduction |
+|-------------|:-------------:|
+| Short complaint | 1.7× |
+| Technical debug | 1.8× |
+| Long architecture | 3.3× |
 
 ---
 
@@ -177,8 +172,7 @@ python3 app.py
 
 ```bash
 # Contact luxiedge.com for engine access
-# MBL prompt → tokenize → geodesic TRADE forward → compare joules vs human prompt
-python3 benchmarks/benchmark_joules.py --profile gpt2 --seq <mbl_token_count>
+# MBL prompt → tokenize → geodesic TRADE forward → compare sequence length and outputs vs human prompt
 ```
 
 ---
